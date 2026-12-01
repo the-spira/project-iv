@@ -66,3 +66,25 @@
 
 理解后打开一个新的 vscodium 窗口来打开这个 worktree 目录,并且留存一个临时文档用来交接给下一个 session
 ```
+
+## 2026-12-01 · Entry 02 · 关键决定与批准
+
+**Doin 的原始表态，逐字保留：**
+
+- 交付物形态：`B`（文档 + 极薄原型）
+- 架构选择：`同意方案三的分层`（第一层组合式编排 / 第二层沙盒逃生舱）
+- 每日日志归属：`1. 同意, 但仍记为技术债或者待讨论`（Anchor 吸收 `adhd-first-design` §3.1 三件事）
+- 事件目录扩写：`2. A`（本次只写规格、标注待扩写，不动 00–04）
+- 意图 session 迁移：`3. 接受`（试算态可随 session 迁移，有 TTL，不持久化、不进 CID）
+- 设计文档：`ok, review 过了`（批准）
+
+**产物**
+
+- 设计文档：[`docs/superpowers/specs/2026-12-01-interface-design.md`](docs/superpowers/specs/2026-12-01-interface-design.md)
+- 实施计划：[`docs/superpowers/plans/2026-12-01-ui-prototype.md`](docs/superpowers/plans/2026-12-01-ui-prototype.md)
+
+**由此产生的技术债（已写进设计文档内联标注）**
+
+1. Anchor 变重，与"宣纸"基调有张力 → 视觉语言轮次复核
+2. Block 注册期校验缺事件目录与写入端口 → 第一个真实 Block 接数据前必须先扩写 `02-tactical-design`
+3. TTL 中间态的传递通道与格式未定义 → 多设备联调时补
