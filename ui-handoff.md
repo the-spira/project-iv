@@ -74,15 +74,26 @@ Doin 要求新开分支 + worktree，讨论 **Project IV 的界面（UI）设计
 
 ---
 
-## 5. 下一个 session 的第一步
+## 5. 现在到哪一步了（2026-12-01 更新）
 
-**已问、待 Doin 回答的问题**：这场讨论的**交付物形态**是什么？
+设计文档、实施计划、三个原型切片**都已完成并提交**（见 `dev-log.md` Entry 02）。
 
-- A. 纯文档 —— 新增 `05-interface/` 章节（与 00–04 同构），产出 Interface Design 规格文档，sidebar 同步。
-- B. 文档 + 可点击原型 —— 另加一个独立静态原型（如 `proto/`，不接 Starlight 主站），把 3 个场景切片做成能点的东西，用来"看见"液体布局 / 坍缩 / 沙盒。
-- C. 先只对话，不落盘。
+| 文件 | 角色 |
+|:---|:---|
+| `dev-log.md` | 原始需求（逐字）+ 关键决定时间线 |
+| `docs/superpowers/specs/2026-12-01-interface-design.md` | 设计文档（Doin 已批准） |
+| `docs/superpowers/plans/2026-12-01-ui-prototype.md` | 8 任务实施计划（已执行完） |
+| `proto/` | 三个可点击切片 |
 
-**流程纪律（务必遵守）**：本讨论按 `superpowers:brainstorming` 走。
-- 先拿到 Doin 对**方案（approaches）**的选择 → 再写**设计文档** → 拿到**设计文档批准** → 才进 `superpowers:writing-plans`。
-- 设计文档批准前**不写产品代码、不搭脚手架、不装依赖**。读文件、勘察、写笔记是允许的。
-- 设计文档落位约定：`docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`；但本仓库已有 `05-*` 章节体系，最终落位需与 Doin 确认（两者冲突时以 Doin 为准）。
+**跑起来看**：
+
+```bash
+bun proto/serve.js        # → http://127.0.0.1:4321
+bun test proto            # 25 passed
+```
+
+**下一个 session 该做什么**：等 Doin 看完三个切片，把**手感结论**写进 `dev-log.md` 的 Entry 03。手感确认后才进第二轮（视觉语言）。在那之前不要动视觉。
+
+**已知未修的小问题**：见 `dev-log.md` Entry 02 的「技术债」段，以及设计文档里的三处 `// tech-debt` 内联标注。
+
+**注意**：本分支上还有一份别人（DOC-1 session）提交的 `05-library` 设计与 `TECH-DEBT.md`（commit `5bae6b3`），与界面工作无关，不要动它。
