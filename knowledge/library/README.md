@@ -2,6 +2,8 @@
 
 本层回答**我们怎么称呼它、手里有哪些可复用的东西**。它是全项目共享的词汇表与工具箱。
 
+**入口**：[ubiquitous-language.md](ubiquitous-language.md) —— 通用语言表，项目内唯一的称呼来源。
+
 ## 收录
 
 - 领域术语：Yuan、Spira、Avatar Grid、Vox、Spark 等的准确定义
