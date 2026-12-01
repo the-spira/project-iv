@@ -17,11 +17,14 @@ This file provides guidance to agents when working with code in this repository.
 - **Sidebar 在 [`astro.config.mjs`](astro.config.mjs) 中手动维护** —— 添加新 `.md` 文件不会自动出现在导航中，必须同步更新 sidebar 配置。
 - **Frontmatter 只需 `title` 和 `description`**，无自定义字段。
 
-### 仓库根目录工作流文件
-以下三个文件位于仓库根目录，属于 AI 协作元数据层，**不属于 Starlight 站点内容**：
-- [`walkthrough.md`](walkthrough.md) —— 变更记录与进度追踪
-- [`conversation-log.md`](conversation-log.md) —— 对话日志
-- [`open-questions.md`](open-questions.md) —— 待解决问题
+### 项目层文档（`knowledge/`）
+服务于项目本身的文档放在 [`knowledge/`](knowledge/README.md) 下，按修改频率分层（`intent` → `decisions` → `library` → `design` → `log` → `tech`）。`src/content/docs/` 只做网站页面的源文件。
+
+### 工作流文件
+以下三个文件属于 AI 协作元数据层，**不属于 Starlight 站点内容**：
+- [`knowledge/log/walkthrough.md`](knowledge/log/walkthrough.md) —— 变更记录与进度追踪
+- [`knowledge/log/conversation-log.md`](knowledge/log/conversation-log.md) —— 对话日志
+- [`knowledge/decisions/proposed/open-questions.md`](knowledge/decisions/proposed/open-questions.md) —— 待解决问题
 
 ### 规则文件说明
 - [`.cursorrules`](.cursorrules) 和 `.windsurfrules` 已被 **git-ignored** —— 核心规则必须通过 [`AGENTS.md`](AGENTS.md) / [`GEMINI.md`](GEMINI.md) 传达。

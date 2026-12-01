@@ -6,10 +6,10 @@ This file provides non-obvious, project-specific documentation context for agent
 - 这是一个**宣言/文档项目**，不是活跃代码库。`src/` 下只有 Starlight 配置和 Markdown 内容，无应用逻辑代码。
 
 ## AI 协作元数据
-- 仓库根目录的三个文件是 AI 协作元数据，**不属于 Starlight 站点内容**：
-  - [`walkthrough.md`](../../walkthrough.md) —— 变更记录与进度追踪
-  - [`conversation-log.md`](../../conversation-log.md) —— 对话日志
-  - [`open-questions.md`](../../open-questions.md) —— 待解决问题
+- 以下三个文件是 AI 协作元数据，**不属于 Starlight 站点内容**：
+  - [`knowledge/log/walkthrough.md`](../../knowledge/log/walkthrough.md) —— 变更记录与进度追踪
+  - [`knowledge/log/conversation-log.md`](../../knowledge/log/conversation-log.md) —— 对话日志
+  - [`knowledge/decisions/proposed/open-questions.md`](../../knowledge/decisions/proposed/open-questions.md) —— 待解决问题
 
 ## 主要参考文件
 - [`GEMINI.md`](../../GEMINI.md) 是**主要技术参考**。

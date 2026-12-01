@@ -22,7 +22,7 @@ This file provides non-obvious, project-specific architectural constraints for a
   5. `04-embodied` —— 具象化实践
 
 ## 层次分离
-- 仓库根目录的三个工作流文件（`walkthrough.md`、`conversation-log.md`、`open-questions.md`）是 **AI 协作层**，与 Starlight 内容层分离。不要将它们纳入站点内容。
+- 项目层文档集中在 `knowledge/`（`walkthrough.md`、`conversation-log.md` 在 `log/`，`open-questions.md` 在 `decisions/proposed/`），与 Starlight 内容层分离。不要将它们纳入站点内容。
 
 ## 规则文件
 - `.cursorrules` / `.windsurfrules` 已被 git-ignored —— 架构规则必须存在于 [`AGENTS.md`](../../AGENTS.md) / [`GEMINI.md`](../../GEMINI.md) 中。

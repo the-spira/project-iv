@@ -48,6 +48,7 @@ The Project IV documentation repository is located at `/Users/weili/Projects/Pro
 ├── AGENTS.md                # Multi-agent coordination protocols
 ├── CLAUDE.md                # Agent pointer and redirection index
 ├── GEMINI.md                # (This file) Primary guidelines and standards
+├── knowledge/               # Project-level docs: intent, decisions, library, design, log, tech
 ├── README.md                # Central English documentation portal
 ├── README.zh-CN.md          # Central Literary Chinese documentation portal
 ├── astro.config.mjs         # Astro + Starlight integration config
@@ -76,7 +77,7 @@ The Project IV documentation repository is located at `/Users/weili/Projects/Pro
 3. **Execute**: Perform code or markdown edits using `replace_file_content` or `multi_replace_file_content`. Avoid whole-file overwrites via `write_to_file` unless creating new documents.
 4. **Build**: Run local compilation/compaction checks to ensure zero syntax errors.
 5. **Test**: Run full validation tests (if configured) and verify stdout/stderr.
-6. **Report**: Summarize your changes in `walkthrough.md` with absolute humbleness.
+6. **Report**: Summarize your changes in `knowledge/log/walkthrough.md` with absolute humbleness.
 7. **Commit**: Standardize the git log using Conventional Commits.
 
 ---
