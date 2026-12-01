@@ -145,6 +145,8 @@ Encrypted knowledge block content (stored on IPFS):
 - Key rotation: Users can actively trigger key rotation (re-encrypt all content), or automatic rotation on first authorization from new device
 - Keys never leave edge. Even when Server avatar performs storage operations, encryption completes on edge before upload — Server avatar only sees ciphertext
 
+**Ownership vs. addressing**: memory ownership is established by these keys — not by IPNS, and not by DID. The IPNS pointer addresses Yuan's current state; each knowledge block is addressed by its own content CID and is unreadable without the key Yuan holds.
+
 ## 6. Invariants
 
 | Invariant | Description |

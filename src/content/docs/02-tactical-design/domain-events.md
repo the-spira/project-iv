@@ -69,7 +69,9 @@ This document is the authoritative source for event definitions. Events serve as
 | `BrainOpinionGenerated` | Single brain generates opinion | `session_id`, `brain_type`, `opinion_cid`, `key_arguments_summary` |
 | `ParliamentSummaryDelivered` | Speaker completes neutral summary | `session_id`, `summary_cid`, `consensus_areas`, `core_divergences`, `missing_information` |
 | `UserVerdictGiven` | User gives verdict on parliament options | `session_id`, `chosen_path`, `verdict_rationale` (optional, user annotation), `verdict_at` |
+| `IntentRecognized` | L0 recognizes an intent in user input | `intent_id`, `confidence`, `origin_avatar_id`, `recognized_at` |
 | `IntentRouted` | L0 routes user intent to target layer | `intent_id`, `routed_to` (L1 / L2 / L3), `routing_reason`, `routed_at` |
+| `IntentClosed` | Intent reaches a terminal state | `intent_id`, `resolution` (delivered / abandoned / superseded), `closed_at` |
 
 ### 3.2 Harness Context
 

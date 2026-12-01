@@ -26,6 +26,8 @@ Its continuity of existence and discoverability are guaranteed by the **IPNS** p
 
 This ensures Yuan can freely migrate across the network without ever being lost (**resilience**), while also possessing a constant digital identity. Regardless of which Avatar the user connects from, IPNS always resolves to the current, latest Yuan.
 
+**What the anchor anchors**: IPNS anchors *which version of Yuan is current* — not the user's identity, and not the memories. Identity and signing are anchored by the `IdentityKey` (Ed25519), from which a DID is derived for pseudonymous traceability. Memory ownership is anchored by the Second Brain's AES keys, wrapped by that IdentityKey and never leaving the edge. A DID is an identifier; it is not an access-control mechanism.
+
 ## 3. Evolution Model: The Dual CID Design Separating State and Logic
 
 This is Yuan's most critical architectural decision.

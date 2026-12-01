@@ -29,7 +29,7 @@ Avatars are defined as a grid across two dimensions. This is not mere classifica
 |:---|:---|:---|:---|
 | **Tiny** | Extremely resource-constrained runtimes | Browser tabs, watch apps, CLI terminals | Can run Yuan + L0 routing layer; no full Vox parliament; perception system degrades to polling mode |
 | **Main** | Balanced resources with strong interactivity | Desktop/laptop native apps, tablet apps | Can run Yuan + L0 + L1 fast response layer; supports dual-brain Vox mode; full perception system |
-| **Server** | Powerful compute and storage, persistently online | Home servers, Raspberry Pi, cloud hosts | Can run full Yuan + L0/L1/L2; supports full four-brain parliament; can execute L2 federated training |
+| **Server** | Powerful compute and storage, persistently online | Home servers, Raspberry Pi, cloud hosts | Can run full Yuan + L0/L1/L2; supports full four-brain parliament; can execute L2 federated training (Edge/Side zones only) |
 
 ### 3.2 Dimension Two: Deployment Zone
 
@@ -52,7 +52,7 @@ The two dimensions intersect to form a 3×3 Avatar matrix:
 This matrix enables the system to intelligently distribute computation to the most suitable Avatar node based on task complexity, privacy sensitivity, and network conditions. The distribution strategy is strategic — it is not simply "throw the task to the nearest node," but comprehensively considers:
 
 - **Privacy sensitivity**: Second Brain queries containing personal reflections are preferentially executed on-edge
-- **Computational complexity**: L2 federated training requires Server-level compute, automatically routed to side or cloud nodes
+- **Computational complexity**: L2 federated training requires Server-level compute, automatically routed to Server Avatars in the Edge or Side zone — never to the Cloud zone, since L2 parameters never leave the user's trust domain
 - **Network availability**: In offline states, edge Avatars take over completely, deferring synchronization until network recovery
 
 ## 4. Core Experience: Instant Awakening

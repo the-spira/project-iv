@@ -31,6 +31,20 @@ A single port can have multiple adapters. For example, `MemoryStoragePort` uses 
 | **UserOutputPort** | Vox | Present responses to users | `present(response, format)` |
 | **NotificationPort** | Vox + Perception System | Push notifications at appropriate times | `notify(level, message, action?)` |
 
+**UserIntent Value Object**
+
+`UserInputPort` hands the rest of the system a normalized `UserIntent` — the boundary between "what the user said" and "what the system will do." It is a value object, not an aggregate: it carries no lifecycle of its own beyond the events that record it.
+
+| Field | Meaning |
+|:---|:---|
+| `intent_id` | Stable identifier, referenced by every downstream event |
+| `goal` | Normalized statement of what the user wants |
+| `constraints` | Limits the user stated explicitly (time, scope, tone, allowed data sources) |
+| `confidence` | Recognition confidence from L0; below threshold the system asks rather than routes |
+| `origin_avatar_id` | Avatar on which the intent was captured |
+
+Routing decisions (L0 → L1/L2/L3) consume `goal` and `constraints`. The raw utterance is never persisted — it is discarded after recognition, per Perception Principles §2.1.
+
 ### 2.2 Storage Ports
 
 | Port | Defined In | Responsibility | Main Methods |

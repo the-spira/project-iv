@@ -69,7 +69,9 @@ description: Project IV 中所有领域事件的完整目录，按限界上下�
 | `BrainOpinionGenerated` | 单个脑生成观点 | `session_id`, `brain_type`, `opinion_cid`, `key_arguments_summary` |
 | `ParliamentSummaryDelivered` | 议长完成中立总结 | `session_id`, `summary_cid`, `consensus_areas`, `core_divergences`, `missing_information` |
 | `UserVerdictGiven` | 用户对议会选项做出裁决 | `session_id`, `chosen_path`, `verdict_rationale`（可选，用户注解）, `verdict_at` |
+| `IntentRecognized` | L0 在用户输入中识别出一个意图 | `intent_id`, `confidence`, `origin_avatar_id`, `recognized_at` |
 | `IntentRouted` | L0 将用户意图路由到目标层 | `intent_id`, `routed_to`（L1 / L2 / L3）, `routing_reason`, `routed_at` |
+| `IntentClosed` | 意图进入终态 | `intent_id`, `resolution`（delivered / abandoned / superseded）, `closed_at` |
 
 ### 3.2 Harness 上下文
 

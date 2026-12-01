@@ -69,7 +69,7 @@ To achieve full-spectrum intelligence from immediate response to deep thinking, 
 
 - **Positioning**: User's private, most powerful, continuously evolving "digital half" — Vox's wisdom ontology
 - **Training Data**: Not public corpus, but **consensus maps** from user-Vox interactions and structured knowledge in Second Brain. It learns user's unique thinking patterns, decision preferences, and value system — not generic conversation ability
-- **Working Mode**: On authorized, computationally capable Server-level Avatars, performs continuous, privacy-preserving incremental training via federated learning. Model parameters stay within user's trust domain (edge or side), not shared with any external entity
+- **Working Mode**: On authorized, computationally capable Server-level Avatars, performs continuous, privacy-preserving incremental training via federated learning. Model parameters stay within user's trust domain (edge or side only — Cloud-zone Server Avatars are excluded from L2 training), not shared with any external entity
 - **Difference from Hermes Agent-like Systems**: Hermes learns "how to execute tasks," L2 learns "why user makes such choices." The former optimizes efficiency, the latter deepens understanding
 
 ### 3.4 L3 · External Knowledge Layer

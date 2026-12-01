@@ -31,6 +31,20 @@ Project IV 采用六边形架构（端口与适配器模式）。核心域（Yua
 | **UserOutputPort** | Vox | 向用户呈现响应 | `present(response, format)` |
 | **NotificationPort** | Vox + 感知系统 | 在恰当时机推送通知 | `notify(level, message, action?)` |
 
+**UserIntent 值对象**
+
+`UserInputPort` 交给系统其余部分的是一个规范化后的 `UserIntent` —— 它是「用户说了什么」与「系统将要做什么」之间的边界对象。它是值对象，不是聚合：除了记录它的事件之外，它不承载自己的生命周期。
+
+| 字段 | 含义 |
+|:---|:---|
+| `intent_id` | 稳定标识，被所有下游事件引用 |
+| `goal` | 用户想要什么，规范化表述 |
+| `constraints` | 用户显式声明的限制（时间、范围、语气、可用数据源） |
+| `confidence` | L0 的识别置信度；低于阈值时系统选择追问而非直接路由 |
+| `origin_avatar_id` | 捕获该意图的化身 |
+
+路由决策（L0 → L1/L2/L3）消费的是 `goal` 与 `constraints`。原始语句不被持久化——识别完成后即丢弃，见感知原则 §2.1。
+
 ### 2.2 存储端口
 
 | 端口 | 定义于 | 职责 | 主要方法 |
