@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>切片一 · 瞬时炼金术</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+import { BLOCKS, DEFAULT_GENES, FORM_PROFILES } from '/logic/kit.js';
+import { beginSurface, startTrial, commitTrial, recordGene } from '/logic/surface.js';
+import { shouldOfferSandbox } from '/logic/sandbox.js';
+import { renderPage } from '/render/render.js';
+
+let surface = null;
+let genes = { ...DEFAULT_GENES };
+let genePrompt = false;
+let note = '';
+let history = [];
+
+const root = document.getElementById('root');
+
+// 渲染器产出的是已经转义过的 HTML 字符串，这里用 DOMParser 挂载，不写 innerHTML。
+function mount(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  root.replaceChildren(...Array.from(doc.body.childNodes));
+}
+
+function render() {
+  mount(renderPage({ surface, genes, genePrompt }));
+  if (note) {
+    const p = document.createElement('p');
+    p.className = 'note-line';
+    p.textContent = note;
+    root.querySelector('main').appendChild(p);
+  }
+}
+
+function setGenes(next) { genes = next; }
+
+root.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || !e.target.classList.contains('intent-input')) return;
+  const intent = e.target.value.trim();
+  if (!intent) return;
+  history.push(intent);
+  surface = beginSurface({ intent, genes, profile: FORM_PROFILES.desktop, blocks: BLOCKS });
+  genePrompt = false;
+  note = '';
+  render();
+});
+
+root.addEventListener('input', (e) => {
+  if (e.target.dataset.control !== 'energy.slider') return;
+  surface = startTrial(surface, { 'energy.slider': { budget: Number(e.target.value) } });
+  genePrompt = false;
+  render();
+});
+
+root.addEventListener('click', (e) => {
+  const action = e.target.dataset.action;
+  if (!action) return;
+
+  if (action === 'commit') {
+    const committed = commitTrial(surface);
+    const el = root.querySelector('.surface');
+    if (el) el.classList.add('leaving');
+    note = '已静默归档：' + committed.events.join(' · ');
+    setTimeout(() => { surface = null; render(); }, 320);
+    return;
+  }
+
+  if (action === 'not-enough') {
+    const verdict = shouldOfferSandbox({ intent: surface.intent, profile: surface.profile, history });
+    note = verdict.reason;
+    render();
+    return;
+  }
+
+  if (action === 'dismiss-prose') {
+    genePrompt = true;
+    render();
+    return;
+  }
+
+  if (action === 'accept-gene') {
+    setGenes(recordGene(genes, { key: 'suppress_prose', value: 'true', origin: 'dismissed-explain-block' }).genes);
+    genePrompt = false;
+    surface = beginSurface({ intent: surface.intent, genes, profile: surface.profile, blocks: BLOCKS });
+    note = '已写入交互基因：suppress_prose = true';
+    render();
+    return;
+  }
+
+  if (action === 'decline-gene') {
+    genePrompt = false;
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>

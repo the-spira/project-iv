@@ -28,13 +28,15 @@ function renderBlock(entry, byId, trial) {
       : entry.blockId === 'prose.explain'
         ? '<p class="prose">这几块数据来自你的记账、日历和精力记录，系统只是把它们并排放好。</p>'
         : `<p class="value">—${' '}快照值${' '}—</p>`;
+  const dismiss = entry.blockId === 'prose.explain' ? '<button class="dismiss" data-action="dismiss-prose">×</button>' : '';
   return `<article class="block" data-block="${entry.blockId}" data-presentation="${entry.presentation}" data-trial="${isTrial}">
-  <h3>${esc(block.label || entry.blockId)}</h3>
+  <h3>${esc(block.label || entry.blockId)}${dismiss}</h3>
   ${entry.presentation === 'voice' ? '' : body}
 </article>`;
 }
 
-export function renderPage({ surface, genes }) {
+export function renderPage({ surface, genes, genePrompt }) {
+  if (!surface) return `<main data-density="${esc((genes || {}).density || 'medium')}">${renderAnchor()}</main>`;
   const layout = collapse(surface);
   const byId = new Map(surface.blocks.map((b) => [b.id, b]));
   const trial = surface.trial || null;
@@ -56,6 +58,7 @@ ${renderAnchor()}
   <header class="surface-head"><span class="intent">${esc(surface.intent)}</span><button class="gap-btn" data-action="not-enough">这不够用</button></header>
   ${body}
   ${trialBar}
+  ${genePrompt ? `<p class="gene-prompt"><span>以后都这样？</span><button data-action="accept-gene">好</button><button data-action="decline-gene">不用</button></p>` : ''}
 </section>
 </main>`;
 }
