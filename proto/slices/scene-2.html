@@ -16,6 +16,7 @@ import { renderPage } from '/render/render.js';
 const INTENT = '这个月想多存点钱，但不想熬垮';
 const KEY = 'desktop';
 let profileKey = KEY;
+let note = '';
 let surface = beginSurface({ intent: INTENT, genes: DEFAULT_GENES, profile: FORM_PROFILES[KEY], blocks: BLOCKS });
 
 const root = document.getElementById('root');
@@ -45,12 +46,28 @@ function render() {
   line.className = 'note-line';
   line.textContent = 'loaded from cache · ' + (performance.now() - started).toFixed(0) + 'ms · ' + layout.blocks.length + ' 块' + (layout.dropped.length ? ' · 裁掉 ' + layout.dropped.length : '');
   root.querySelector('main').appendChild(line);
+
+  if (note) {
+    const n = document.createElement('p');
+    n.className = 'note-line';
+    n.textContent = note;
+    root.querySelector('main').appendChild(n);
+  }
 }
 
 root.addEventListener('click', (e) => {
+  if (e.target.dataset.action === 'not-enough') {
+    note = profileKey === 'desktop'
+      ? '积木库够用，先在切片三点沙盒'
+      : '这一档没有足够的屏幕，回桌面再开画布';
+    render();
+    return;
+  }
+
   const key = e.target.dataset.profile;
   if (!key || key === profileKey) return;
   profileKey = key;
+  note = '';
   surface = { ...surface, profile: FORM_PROFILES[key] };
   render();
 });

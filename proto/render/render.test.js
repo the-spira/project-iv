@@ -33,3 +33,20 @@ test('trial state is visibly marked with a single commit affordance', () => {
   expect(html).toContain('试算');
   expect(html.match(/data-action="commit"/g).length).toBe(1);
 });
+
+test('custom pins are rendered in the anchor', () => {
+  const s = beginSurface({ intent, genes: DEFAULT_GENES, profile: FORM_PROFILES.desktop, blocks: BLOCKS });
+  const html = renderPage({
+    surface: s,
+    genes: DEFAULT_GENES,
+    pins: [{ id: 'pin-x', label: '自定义 Pin', done: true }],
+  });
+  expect(html).toContain('自定义 Pin');
+  expect(html).toContain('data-done="true"');
+});
+
+test('dismissing yesterday removes that line', () => {
+  const s = beginSurface({ intent, genes: DEFAULT_GENES, profile: FORM_PROFILES.desktop, blocks: BLOCKS });
+  const html = renderPage({ surface: s, genes: DEFAULT_GENES, yesterday: false });
+  expect(html).not.toContain('dismiss-yesterday');
+});

@@ -234,6 +234,12 @@ main {
 
 .gap .hint { font-size: 12px; }
 
+/* 手机档：单列卡片栈，不是缩小的三栏 */
+main[data-presentation="strip"] .blocks {
+  grid-template-columns: 1fr;
+  max-width: 360px;
+}
+
 /* 语音档 */
 main[data-presentation="voice-only"] .blocks { display: none; }
 

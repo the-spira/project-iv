@@ -12,13 +12,15 @@
 import { BLOCKS, DEFAULT_GENES, FORM_PROFILES } from '/logic/kit.js';
 import { beginSurface, startTrial, commitTrial, recordGene } from '/logic/surface.js';
 import { shouldOfferSandbox } from '/logic/sandbox.js';
-import { renderPage } from '/render/render.js';
+import { renderPage, DEFAULT_PINS } from '/render/render.js';
 
 let surface = null;
 let genes = { ...DEFAULT_GENES };
+let pins = [...DEFAULT_PINS];
+let yesterday = true;
 let genePrompt = false;
 let note = '';
-let history = [];
+const history = [];
 
 const root = document.getElementById('root');
 
@@ -29,7 +31,7 @@ function mount(html) {
 }
 
 function render() {
-  mount(renderPage({ surface, genes, genePrompt }));
+  mount(renderPage({ surface, genes, genePrompt, pins, yesterday }));
   if (note) {
     const p = document.createElement('p');
     p.className = 'note-line';
@@ -38,7 +40,31 @@ function render() {
   }
 }
 
-function setGenes(next) { genes = next; }
+// 试算只就地打补丁，绝不整页重挂——否则正在被拖的 range 会被销毁，每次输入都重放进场动画。
+function patchTrial() {
+  const block = root.querySelector('[data-block="energy.slider"]');
+  if (block) block.dataset.trial = 'true';
+  if (root.querySelector('.trial-bar')) return;
+
+  const bar = document.createElement('div');
+  bar.className = 'trial-bar';
+  bar.dataset.trial = 'true';
+
+  const badge = document.createElement('span');
+  badge.className = 'badge';
+  badge.textContent = '试算';
+
+  const hint = document.createElement('span');
+  hint.className = 'note';
+  hint.textContent = '还没提交，事件流里没有这一笔';
+
+  const commit = document.createElement('button');
+  commit.dataset.action = 'commit';
+  commit.textContent = '确认';
+
+  bar.append(badge, hint, commit);
+  root.querySelector('.surface').append(bar);
+}
 
 root.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || !e.target.classList.contains('intent-input')) return;
@@ -54,8 +80,7 @@ root.addEventListener('keydown', (e) => {
 root.addEventListener('input', (e) => {
   if (e.target.dataset.control !== 'energy.slider') return;
   surface = startTrial(surface, { 'energy.slider': { budget: Number(e.target.value) } });
-  genePrompt = false;
-  render();
+  patchTrial();
 });
 
 root.addEventListener('click', (e) => {
@@ -63,9 +88,11 @@ root.addEventListener('click', (e) => {
   if (!action) return;
 
   if (action === 'commit') {
+    const budget = surface.trial && surface.trial['energy.slider'] ? surface.trial['energy.slider'].budget : null;
     const committed = commitTrial(surface);
     const el = root.querySelector('.surface');
     if (el) el.classList.add('leaving');
+    pins = [{ id: 'pin-' + Date.now(), label: '定下精力预算 ' + budget, done: true }, ...pins].slice(0, 3);
     note = '已静默归档：' + committed.events.join(' · ');
     setTimeout(() => { surface = null; render(); }, 320);
     return;
@@ -73,7 +100,14 @@ root.addEventListener('click', (e) => {
 
   if (action === 'not-enough') {
     const verdict = shouldOfferSandbox({ intent: surface.intent, profile: surface.profile, history });
-    note = verdict.reason;
+    note = verdict.allowed ? verdict.reason + '（在切片三点开画布）' : verdict.reason;
+    history.push(surface.intent);
+    render();
+    return;
+  }
+
+  if (action === 'dismiss-yesterday') {
+    yesterday = false;
     render();
     return;
   }
@@ -85,7 +119,7 @@ root.addEventListener('click', (e) => {
   }
 
   if (action === 'accept-gene') {
-    setGenes(recordGene(genes, { key: 'suppress_prose', value: 'true', origin: 'dismissed-explain-block' }).genes);
+    genes = recordGene(genes, { key: 'suppress_prose', value: 'true', origin: 'dismissed-explain-block' }).genes;
     genePrompt = false;
     surface = beginSurface({ intent: surface.intent, genes, profile: surface.profile, blocks: BLOCKS });
     note = '已写入交互基因：suppress_prose = true';

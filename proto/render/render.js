@@ -3,19 +3,22 @@ import { collapse } from '../logic/surface.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-const PINS = [
+export const DEFAULT_PINS = [
   { id: 'pin-1', label: '把上个月账单对完', done: false },
   { id: 'pin-2', label: '给阳台的绿萝换盆', done: true },
 ];
 
-function renderAnchor() {
-  const pins = PINS.map(
+function renderAnchor(pins, yesterday) {
+  const pinItems = pins.map(
     (p) => `<li class="pin" data-pin="${p.id}" data-done="${p.done}"><span class="tick">${p.done ? '✓' : '○'}</span>${esc(p.label)}</li>`,
   ).join('');
+  const yesterdayLine = yesterday
+    ? '<p class="yesterday">昨天没做完：整理季度票据 <button class="dismiss" data-action="dismiss-yesterday">×</button></p>'
+    : '';
   return `<section class="anchor">
-  <ul class="pins">${pins}</ul>
+  <ul class="pins">${pinItems}</ul>
   <input class="intent-input" type="text" placeholder="今天最重要的一件事" aria-label="意图">
-  <p class="yesterday">昨天没做完：整理季度票据 <button class="dismiss" data-action="dismiss-yesterday">×</button></p>
+  ${yesterdayLine}
 </section>`;
 }
 
@@ -35,8 +38,8 @@ function renderBlock(entry, byId, trial) {
 </article>`;
 }
 
-export function renderPage({ surface, genes, genePrompt }) {
-  if (!surface) return `<main data-density="${esc((genes || {}).density || 'medium')}">${renderAnchor()}</main>`;
+export function renderPage({ surface, genes, genePrompt, pins = DEFAULT_PINS, yesterday = true }) {
+  if (!surface) return `<main data-density="${esc((genes || {}).density || 'medium')}">${renderAnchor(pins, yesterday)}</main>`;
   const layout = collapse(surface);
   const byId = new Map(surface.blocks.map((b) => [b.id, b]));
   const trial = surface.trial || null;
@@ -53,7 +56,7 @@ export function renderPage({ surface, genes, genePrompt }) {
     : '';
 
   return `<main data-presentation="${surface.profile.presentation}" data-density="${esc(genes.density || 'medium')}">
-${renderAnchor()}
+${renderAnchor(pins, yesterday)}
 <section class="surface" data-surface="${surface.id}">
   <header class="surface-head"><span class="intent">${esc(surface.intent)}</span><button class="gap-btn" data-action="not-enough">这不够用</button></header>
   ${body}
