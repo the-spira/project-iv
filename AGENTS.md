@@ -24,8 +24,8 @@ This file provides guidance to agents when working with code in this repository.
 以下文件属于 AI 协作元数据层，**不属于 Starlight 站点内容**：
 - [`knowledge/log/walkthrough.md`](knowledge/log/walkthrough.md) —— 变更记录与进度追踪
 - [`knowledge/log/conversation-log.md`](knowledge/log/conversation-log.md) —— 对话日志
-- [`knowledge/decisions/proposed/open-questions.md`](knowledge/decisions/proposed/open-questions.md) —— 待解决问题（还没想清楚的）
-- [`TECH-DEBT.md`](TECH-DEBT.md) —— 已知欠账（已想清楚、有意推迟的；带触发条件与设计定档路径）
+- [`knowledge/decisions/proposed/open-questions.md`](knowledge/decisions/proposed/open-questions.md) —— 待决问题（Q，还没想清楚的）
+- [`knowledge/decisions/proposed/tech-debt.md`](knowledge/decisions/proposed/tech-debt.md) —— 已知欠账（TD，已想清楚、有意推迟的；带触发条件与设计定档路径）
 
 ### 规则文件说明
 - [`.cursorrules`](.cursorrules) 和 `.windsurfrules` 已被 **git-ignored** —— 核心规则必须通过 [`AGENTS.md`](AGENTS.md) / [`GEMINI.md`](GEMINI.md) 传达。

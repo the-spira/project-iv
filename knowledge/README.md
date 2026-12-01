@@ -25,7 +25,7 @@
 | `knowledge/`（本目录） | 仓库层文档 | 不上网站、不翻译、面向项目参与者与 AI 协作者 |
 | 仓库根目录散文件 | `AGENTS.md`、`GEMINI.md` | 保持原位，它们是协作规则的入口 |
 
-工作流文件已收编：`log/walkthrough.md`、`log/conversation-log.md`、`decisions/proposed/open-questions.md`。
+工作流文件已收编：`log/walkthrough.md`、`log/conversation-log.md`、`decisions/proposed/open-questions.md`、`decisions/proposed/tech-debt.md`。
 
 一句话：**要被外部读者看到 → `src/content/docs/`；要让项目内部对齐 → `knowledge/`。**
 
