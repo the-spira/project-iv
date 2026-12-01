@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>切片三 · 沙盒造物</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+import { BLOCKS, DEFAULT_GENES, FORM_PROFILES } from '/logic/kit.js';
+import { beginSurface } from '/logic/surface.js';
+import { shouldOfferSandbox, SANDBOX_MIN_REPEAT } from '/logic/sandbox.js';
+import { renderPage } from '/render/render.js';
+
+const INTENT = '测一下存款利率换成浮动之后，十年会怎么走';
+const history = [INTENT];
+let surface = beginSurface({ intent: INTENT, genes: DEFAULT_GENES, profile: FORM_PROFILES.desktop, blocks: BLOCKS });
+let note = '';
+let sandbox = null;
+
+const root = document.getElementById('root');
+
+function mount(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  root.replaceChildren(...Array.from(doc.body.childNodes));
+}
+
+function render() {
+  mount(renderPage({ surface, genes: DEFAULT_GENES }));
+  const main = root.querySelector('main');
+  if (note) {
+    const p = document.createElement('p');
+    p.className = 'note-line';
+    p.textContent = note;
+    main.appendChild(p);
+  }
+  if (sandbox) main.appendChild(buildSandbox());
+}
+
+function buildSandbox() {
+  const drawer = document.createElement('section');
+  drawer.className = 'sandbox-drawer';
+
+  const head = document.createElement('div');
+  head.className = 'sandbox-head';
+  head.textContent = '隔离 · 无网络 · 只读结论';
+  drawer.appendChild(head);
+
+  const controls = document.createElement('div');
+  controls.className = 'sandbox-controls';
+  const mk = (label, min, max, value, key) => {
+    const wrap = document.createElement('label');
+    wrap.textContent = label;
+    const input = document.createElement('input');
+    input.type = 'range';
+    input.min = String(min);
+    input.max = String(max);
+    input.value = String(value);
+    input.dataset.param = key;
+    wrap.appendChild(input);
+    controls.appendChild(wrap);
+    return input;
+  };
+  mk('年化回报 %', 1, 12, 5, 'rate');
+  mk('每月投入（百元）', 1, 50, 20, 'monthly');
+  drawer.appendChild(controls);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 800;
+  canvas.height = 180;
+  drawer.appendChild(canvas);
+
+  const draw = () => {
+    const rate = Number(controls.querySelector('[data-param="rate"]').value) / 100;
+    const monthly = Number(controls.querySelector('[data-param="monthly"]').value) * 100;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#e2e2e2';
+    ctx.beginPath();
+    ctx.moveTo(0, canvas.height - 1);
+    ctx.lineTo(canvas.width, canvas.height - 1);
+    ctx.stroke();
+
+    let balance = 0;
+    const points = [];
+    for (let m = 0; m <= 120; m++) {
+      balance = balance * (1 + rate / 12) + monthly;
+      points.push(balance);
+    }
+    const max = points[points.length - 1] || 1;
+    ctx.strokeStyle = '#111';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    points.forEach((v, i) => {
+      const x = (i / (points.length - 1)) * canvas.width;
+      const y = canvas.height - (v / max) * (canvas.height - 16) - 8;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    ctx.fillStyle = '#8b8b8b';
+    ctx.font = '12px -apple-system, system-ui';
+    ctx.fillText('十年后 ' + Math.round(max / 10000) + ' 万元', 8, 18);
+  };
+
+  controls.addEventListener('input', draw);
+  queueMicrotask(draw);
+
+  const foot = document.createElement('div');
+  foot.className = 'sandbox-foot';
+  const close = document.createElement('button');
+  close.dataset.action = 'close-sandbox';
+  close.textContent = '关闭并销毁';
+  foot.appendChild(close);
+  drawer.appendChild(foot);
+
+  return drawer;
+}
+
+root.addEventListener('click', (e) => {
+  const action = e.target.dataset.action;
+  if (!action) return;
+
+  if (action === 'not-enough') {
+    const verdict = shouldOfferSandbox({ intent: INTENT, profile: surface.profile, history });
+    if (verdict.allowed) {
+      sandbox = {};
+      note = verdict.reason + '（阈值 ' + SANDBOX_MIN_REPEAT + ' 次已满足）';
+    } else {
+      note = verdict.reason + '（已出现 ' + history.length + '/' + SANDBOX_MIN_REPEAT + ' 次）';
+      history.push(INTENT);
+    }
+    render();
+    return;
+  }
+
+  if (action === 'close-sandbox') {
+    sandbox = null;
+    note = '画布已销毁，没有常驻资源';
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
