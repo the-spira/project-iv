@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>切片二 · 无缝附身</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+import { BLOCKS, DEFAULT_GENES, FORM_PROFILES } from '/logic/kit.js';
+import { beginSurface, collapse } from '/logic/surface.js';
+import { renderPage } from '/render/render.js';
+
+const INTENT = '这个月想多存点钱，但不想熬垮';
+const KEY = 'desktop';
+let profileKey = KEY;
+let surface = beginSurface({ intent: INTENT, genes: DEFAULT_GENES, profile: FORM_PROFILES[KEY], blocks: BLOCKS });
+
+const root = document.getElementById('root');
+
+function mount(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  root.replaceChildren(...Array.from(doc.body.childNodes));
+}
+
+function render() {
+  const started = performance.now();
+  mount(renderPage({ surface, genes: DEFAULT_GENES }));
+
+  const layout = collapse(surface);
+  const bar = document.createElement('div');
+  bar.className = 'profile-switch';
+  for (const key of Object.keys(FORM_PROFILES)) {
+    const btn = document.createElement('button');
+    btn.textContent = key;
+    btn.setAttribute('aria-pressed', String(key === profileKey));
+    btn.dataset.profile = key;
+    bar.appendChild(btn);
+  }
+  root.querySelector('main').appendChild(bar);
+
+  const line = document.createElement('p');
+  line.className = 'note-line';
+  line.textContent = 'loaded from cache · ' + (performance.now() - started).toFixed(0) + 'ms · ' + layout.blocks.length + ' 块' + (layout.dropped.length ? ' · 裁掉 ' + layout.dropped.length : '');
+  root.querySelector('main').appendChild(line);
+}
+
+root.addEventListener('click', (e) => {
+  const key = e.target.dataset.profile;
+  if (!key || key === profileKey) return;
+  profileKey = key;
+  surface = { ...surface, profile: FORM_PROFILES[key] };
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
