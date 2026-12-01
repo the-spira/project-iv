@@ -46,3 +46,40 @@ export function recordGene(genes, { key, value, origin }) {
   if (!(key in DEFAULT_GENES)) return { genes, origin: {} };
   return { genes: { ...genes, [key]: value }, origin: { [key]: origin } };
 }
+
+const PRESENTATION = {
+  surface: 'matrix',
+  strip: 'stack',
+  'voice-only': 'voice',
+};
+
+export function collapse(surface) {
+  const presentation = PRESENTATION[surface.profile.presentation];
+  const ranked = surface.blocks
+    .map((b, i) => ({ b, i }))
+    .sort((x, y) => (y.b.weight - x.b.weight) || (x.i - y.i));
+  const kept = ranked.slice(0, surface.profile.maxBlocks);
+  const dropped = ranked.slice(surface.profile.maxBlocks).map((x) => x.b.id);
+  return {
+    blocks: kept.map((x, slot) => ({ blockId: x.b.id, presentation, slot })),
+    dropped,
+  };
+}
+
+export function startTrial(surface, patch) {
+  return { ...surface, trial: { ...(surface.trial || {}), ...patch } };
+}
+
+export function commitTrial(surface) {
+  const touched = new Set(Object.keys(surface.trial || {}));
+  const events = [];
+  for (const b of surface.blocks) {
+    if (!touched.has(b.id)) continue;
+    for (const w of b.writes) if (!events.includes(w)) events.push(w);
+  }
+  return { surface: { ...surface, trial: null }, events };
+}
+
+export function dropTrial(surface) {
+  return { ...surface, trial: null };
+}
