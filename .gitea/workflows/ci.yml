@@ -12,7 +12,9 @@ on:
 
 jobs:
   build:
-    runs-on: docs-deployer
+    # 实例上 10 个 runner 声明了 ubuntu-latest（含 weideMacBook-Pro-2.local）；
+    # 唯一「在线」的 docs-deployer 实测不消费任务，故按实例惯例用 ubuntu-latest。
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
