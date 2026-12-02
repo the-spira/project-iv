@@ -180,5 +180,5 @@ Harness 不是独立的层，而是穿透所有模块的横切关注点：
 
 ## 8. 关键决策记录
 
-- [ADR 005 · Hermes Agent 竞争分析与战略定调](../../../03-adr/005-hermes-agent-response)
+- ADR 005 · Hermes Agent 竞争分析与战略定调
 - Harness 层的完整设计推导，参见第七部分架构文档的深度集成章节（待迁移为 ADR 006）

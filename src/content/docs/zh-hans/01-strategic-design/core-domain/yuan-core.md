@@ -94,5 +94,5 @@ Yuan 的 Wasm 模块在编译时即内嵌了一套不可覆盖的**宪法执行�
 
 ## 6. 关键决策记录
 
-- [ADR 001 · 选择 Rust + Wasm 作为 Yuan 的实现技术](../../../03-adr/001-choose-rust-wasm)
-- [ADR 002 · 状态与逻辑分离的双 CID 进化模型](../../../03-adr/002-dual-cid-evolution)
+- ADR 001 · 选择 Rust + Wasm 作为 Yuan 的实现技术
+- ADR 002 · 状态与逻辑分离的双 CID 进化模型

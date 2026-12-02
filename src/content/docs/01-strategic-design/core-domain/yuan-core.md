@@ -94,5 +94,5 @@ These constraints exist as code-level permission checks within the innermost lay
 
 ## 6. Key Decision Records
 
-- [ADR 001 · Choosing Rust + Wasm as Yuan's Implementation Technology](../../../03-adr/001-choose-rust-wasm)
-- [ADR 002 · The Dual CID Evolution Model Separating State and Logic](../../../03-adr/002-dual-cid-evolution)
+- ADR 001 · Choosing Rust + Wasm as Yuan's Implementation Technology
+- ADR 002 · The Dual CID Evolution Model Separating State and Logic

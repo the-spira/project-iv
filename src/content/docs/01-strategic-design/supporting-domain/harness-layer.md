@@ -181,5 +181,5 @@ After long-term operation, digital life inevitably accumulates redundant, contra
 
 ## 8. Key Decision Records
 
-- [ADR 005 · Hermes Agent Competitive Analysis & Strategic Positioning](../../../03-adr/005-hermes-agent-response)
+- ADR 005 · Hermes Agent Competitive Analysis & Strategic Positioning
 - Complete Harness layer design derivation, see Architecture Document Part VII Deep Integration chapter (pending migration to ADR 006)

@@ -80,13 +80,6 @@ Project IV 的每一个核心组件都有一个名字。它们不是代号，而
 - [端口与适配器](02-tactical-design/ports-adapters)——六边形架构的边界定义
 - [领域事件目录](02-tactical-design/domain-events)——所有领域事件的完整索引
 
-### 架构决策记录 (ADR)
-- [001 · 选择 Rust + Wasm](03-adr/001-choose-rust-wasm)
-- [002 · 双 CID 进化模型](03-adr/002-dual-cid-evolution)
-- [003 · Spark 优先于 Yore](03-adr/003-emberspark-over-yore)
-- [004 · 从 DaoOS 到 Project IV 的命名决策](03-adr/004-project-iv-naming)
-- [005 · Hermes Agent 竞争分析](03-adr/005-hermes-agent-response)
-
 ### 具象化实践
 - [ADHD 优先设计](04-embodied/adhd-first-design)——认知平权的交互铁律
 - [开发者烛火仪式](04-embodied/developer-candle-ritual)——用 Project IV 管理 Project IV 开发

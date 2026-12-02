@@ -48,7 +48,11 @@ The Project IV documentation repository is located at `/Users/weili/Projects/Pro
 ├── AGENTS.md                # Multi-agent coordination protocols
 ├── CLAUDE.md                # Agent pointer and redirection index
 ├── GEMINI.md                # (This file) Primary guidelines and standards
-├── knowledge/               # Project-level docs: intent, decisions, library, design, log, tech
+├── CONTEXT.md               # Ubiquitous language — the single source of naming
+├── inbox/                   # Capture first: one YYYY-MM-DD-<topic>.md record card per event
+├── projects/                # PARA: work with an endpoint (<slug>/{spec,plan,handoff,code})
+├── areas/                   # PARA: standards to maintain (intent, decisions, design, tech, agents)
+├── resources/               # PARA: reference/ (entries) and log/ (settled records)
 ├── README.md                # Central English documentation portal
 ├── README.zh-CN.md          # Central Literary Chinese documentation portal
 ├── astro.config.mjs         # Astro + Starlight integration config
@@ -63,7 +67,6 @@ The Project IV documentation repository is located at `/Users/weili/Projects/Pro
             ├── 00-naming/   # Naming chronicle and glossary
             ├── 01-strategic-design/ # High-level strategic modeling
             ├── 02-tactical-design/  # System domain aggregates
-            ├── 03-adr/      # Architecture Decision Records
             └── 04-embodied/ # ADHD design & developer rituals
 ```
 
@@ -77,7 +80,7 @@ The Project IV documentation repository is located at `/Users/weili/Projects/Pro
 3. **Execute**: Perform code or markdown edits using `replace_file_content` or `multi_replace_file_content`. Avoid whole-file overwrites via `write_to_file` unless creating new documents.
 4. **Build**: Run local compilation/compaction checks to ensure zero syntax errors.
 5. **Test**: Run full validation tests (if configured) and verify stdout/stderr.
-6. **Report**: Summarize your changes in `knowledge/log/walkthrough.md` with absolute humbleness.
+6. **Report**: Write one `inbox/YYYY-MM-DD-<topic>.md` record card with absolute humbleness.
 7. **Commit**: Standardize the git log using Conventional Commits.
 
 ---

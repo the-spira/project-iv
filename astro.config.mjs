@@ -100,19 +100,6 @@ export default defineConfig({
 						{ label: 'ADHD Design Laws', link: '/04-embodied/adhd-first-design' },
 					],
 				},
-
-				{
-					label: 'ADR',
-					items: [
-						{ label: '001 · Rust + Wasm', link: '/03-adr/001-choose-rust-wasm' },
-						{ label: '002 · Dual CID Evolution', link: '/03-adr/002-dual-cid-evolution' },
-						{ label: '003 · Spark over Yore', link: '/03-adr/003-emberspark-over-yore' },
-						{ label: '004 · Project IV Naming', link: '/03-adr/004-project-iv-naming' },
-						{ label: '005 · Hermes Agent Analysis', link: '/03-adr/005-hermes-agent-response' },
-					{ label: '006 · BYOK Token Cost', link: '/03-adr/006-byok-token-cost' },
-					{ label: '007 · Defer Custom Yuan OS', link: '/03-adr/007-defer-custom-yuan-os' },
-				],
-				},
 			]
 		}),
 	],
