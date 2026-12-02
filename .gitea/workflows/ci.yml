@@ -1,0 +1,29 @@
+# Gitea Actions：trunk 构建校验（与 GitHub Actions 分工不同）
+#   Gitea  .gitea/workflows/ci.yml        → 每次推 main / PR 跑构建，保证 trunk 常绿
+#   GitHub .github/workflows/astro.yml    → 只在发版 squash 推送时构建并部署 Pages
+# Gitea 只扫描 .gitea/workflows，GitHub 只扫描 .github/workflows，两者互不触发。
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+
+  pull_request:
+
+jobs:
+  build:
+    runs-on: docs-deployer
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build
+        run: bun run build
