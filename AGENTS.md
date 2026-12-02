@@ -40,8 +40,7 @@ This file provides guidance to agents when working with code in this repository.
 > 旧的 `walkthrough.md` 与 `conversation-log.md` 已废止：交接与纪要一律写成 `inbox/YYYY-MM-DD-<topic>.md` 记录卡。
 
 ### 规则文件说明
-- [`.cursorrules`](.cursorrules) 和 `.windsurfrules` 已被 **git-ignored** —— 核心规则必须通过 [`AGENTS.md`](AGENTS.md) / [`GEMINI.md`](GEMINI.md) 传达。
-- [`GEMINI.md`](GEMINI.md) 是**主要技术参考文件**；[`CLAUDE.md`](CLAUDE.md) 仅做重定向指向它。
+- [`AGENTS.md`](AGENTS.md) 是仓库**唯一规则入口** —— `GEMINI.md`、`CLAUDE.md`、`.cursorrules`、`.windsurfrules` 均已删除，规则只在这里维护。
 
 ### i18n
 - 7 种 locale 配置，但仅 **`zh-hans`（简体中文）有完整翻译覆盖**。
@@ -59,6 +58,29 @@ This file provides guidance to agents when working with code in this repository.
 | **Vox（共识体）** | Yuan 的智慧表达，数字生命的声音 |
 | **Silent Forging（寂静锻造）** | 当前阶段 —— MVP 结晶前，在公众视野外构建和验证 |
 
+## 工程与写作标准
+
+### 工作方式
+- **先查证再改**：动文件前用 grep/find 确认路径与接口存在，不假设模块形状。
+- **复杂改动先出计划**：多文件重构或需求含糊时，先在 `projects/<slug>/plan.md`（或 `inbox/` 记录卡）写方案并确认，再改文件。
+- **不留占位符**：不提交 placeholder、未完成的 TODO、stub 函数或假数据。
+- **保留无关上下文**：不属于本次改动的注释、JSDoc、元数据原样保留。
+
+### 代码与页面
+- 现代 ES6+ TypeScript，类型完整；处理真实会出现的边界情况与异常。
+- `src/content/docs/` 页面文件名用 kebab-case；改核心概念页时同步 `zh-hans` 镜像。
+- 视觉只服务可读性：语义 HTML、清晰排版、适度动效，不引入重型组件与多余依赖。
+
+### 架构约束
+- 高内聚松耦合；数据状态默认本地、加密、隔离，不引入会把用户数据外发的依赖。
+- 静态资源保持轻量，重组件懒加载。
+
+### 沟通
+- 简洁、客观；不用「完美」「100% 正确」这类主观修饰，结论以可验证事实为准（如 `bun run build` 输出）。
+
+### 子代理
+- 派发时给出明确目标、输入与验收标准；让它隔离检索，不把大段日志带进主上下文；采用结果前先审阅。
+
 ## Agent skills
 
 ### Issue tracker
@@ -72,7 +94,3 @@ This file provides guidance to agents when working with code in this repository.
 ### Domain docs
 
 单上下文：领域语言在 [`CONTEXT.md`](CONTEXT.md)，决策在 `areas/decisions/`，ADR 在 `areas/decisions/adr/`。见 [`areas/agents/domain.md`](areas/agents/domain.md)。
-
-## 角色分工
-
-详细的角色定义与协作协议见 [`GEMINI.md`](GEMINI.md)。

@@ -76,7 +76,7 @@ This site utilizes the `bun` package manager for local development, linting, and
 Project IV is currently undergoing a stage of **Silent Forging**.
 
 To maintain absolute mechanical robustness and high code quality, we employ a deep human-AI pairing model:
-* **Decoupled Settings**: All Simplified Chinese prompt preferences and plan templates are kept in `.cursorrules` and `.windsurfrules`. These files are ignored via `.gitignore` to keep the public repository pristine.
+* **Single Rule Entry**: All agent rules, prompt preferences and plan templates live in `AGENTS.md` — the repository's only rule entry point.
 * **The Ritual**: When entering Planning Mode, AI agents respect the **Developer Candle Ritual** (as detailed in the Embodied Practice docs), treating system architecture as a solemn ignition of the *Spark* and preservation of the *Spira*.
 
 ---
