@@ -12,6 +12,19 @@ This file provides guidance to agents when working with code in this repository.
 - 技术术语（props、state、frontmatter、sidebar、aggregate 等）保留英文原文，不翻译。
 - Git 提交信息遵循 **Conventional Commits**，使用**英文**书写：`feat(scope): subject`。
 
+### 分支策略（Trunk-Based Development）
+- **`main` 是唯一 trunk**：不设长期 `develop`/`release` 分支，日常改动以小的增量直接落到 `main`。
+- **确需开分支时**用短生命周期分支（建议 ≤ 1 天），经 PR/MR 合回 `main` 后**立即删除**：本地与两个远端（`origin`（Gitea）、`github`）都要删。
+- **清理步骤**：`git branch -d <branch>`（只用 `-d`，未合并的分支会拒绝）→ `git push origin --delete <branch>` / `git push github --delete <branch>` → `git fetch --all --prune`。
+- 判据与理由见下列权威来源：单一 trunk 协作、分支存活期短于一天、合并即删。
+
+参考（权威来源）：
+
+- Paul Hammant et al., *Trunk Based Development* —— <https://trunkbaseddevelopment.com/>；其中 [Short-Lived Feature Branches](https://trunkbaseddevelopment.com/short-lived-feature-branches/) 一节即本仓库采用的分支形态。
+- DORA, *Trunk-based development* 能力项 —— <https://dora.dev/capabilities/trunk-based-development/>；Google Cloud 版 [DevOps tech: Trunk-based development](https://cloud.google.com/architecture/devops/devops-tech-trunk-based-development)。
+- Martin Fowler, *Patterns for Managing Source Code Branches*（2017）—— <https://martinfowler.com/articles/branching-patterns.html>。
+- Winters, Manshreck & Wright, *Software Engineering at Google*, ch. 16 "Version Control and Branch Management" —— <https://abseil.io/resources/swe-book/html/ch16.html>。
+
 ### Starlight 配置关键约束
 - **`defaultLocale: 'root'`** —— 英文内容直接放在 [`src/content/docs/`](src/content/docs/) 下，**不在 `en/` 子目录**。
 - **Sidebar 在 [`astro.config.mjs`](astro.config.mjs) 中手动维护** —— 添加新 `.md` 文件不会自动出现在导航中，必须同步更新 sidebar 配置。
