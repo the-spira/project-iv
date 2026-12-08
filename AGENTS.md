@@ -2,6 +2,8 @@
 
 This file provides guidance to agents when working with code in this repository.
 
+> 先读 [`FOUNDATION.md`](FOUNDATION.md) 与 [`areas/intent/philosophy.md`](areas/intent/philosophy.md)。哲学是本仓库的最高依据；本文件是操作规则，与其冲突时以哲学为准。
+
 ## 项目特有规则
 
 ### 包管理器
@@ -53,7 +55,8 @@ This file provides guidance to agents when working with code in this repository.
 > 旧的 `walkthrough.md` 与 `conversation-log.md` 已废止：交接与纪要一律写成 `inbox/YYYY-MM-DD-<topic>.md` 记录卡。
 
 ### 规则文件说明
-- [`AGENTS.md`](AGENTS.md) 是仓库**唯一规则入口** —— `GEMINI.md`、`CLAUDE.md`、`.cursorrules`、`.windsurfrules` 均已删除，规则只在这里维护。
+- [`AGENTS.md`](AGENTS.md) 是仓库**唯一操作规则入口** —— `GEMINI.md`、`CLAUDE.md`、`.cursorrules`、`.windsurfrules` 均已删除，操作规则只在这里维护。
+- 最高依据是 [`areas/intent/philosophy.md`](areas/intent/philosophy.md)；层级、阅读顺序、冲突与修改规则见 [`FOUNDATION.md`](FOUNDATION.md)。两者冲突时以哲学为准。
 
 ### i18n
 - 7 种 locale 配置，但仅 **`zh-hans`（简体中文）有完整翻译覆盖**。

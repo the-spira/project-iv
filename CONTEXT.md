@@ -15,6 +15,7 @@
 | 材料 | 职责 |
 | :--- | :--- |
 | 本表 | 内部唯一称呼来源 |
+| `areas/intent/philosophy.md` | 哲学概念的完整定义 |
 | `src/content/docs/00-naming/glossary.md` | 对外发布的完整定义 |
 | `resources/reference/<slug>.md` | 外部理论/工具/协议的参考词条（目前空缺，设计见 `projects/library-reference-entries/spec.md`） |
 
@@ -49,7 +50,12 @@
 | **Soft Guidance** | 软引导 | [glossary](src/content/docs/00-naming/glossary.md) · 词条待建 |
 | **Silent Forging** | 寂静锻造 | [glossary](src/content/docs/00-naming/glossary.md) · 词条待建 |
 | **Candle Ritual** | 烛火仪式 | [glossary](src/content/docs/00-naming/glossary.md) · 词条待建 |
+| **Continuation** | 延续体 | [philosophy](areas/intent/philosophy.md) §五 · 站点叙事称「数字生命」 |
+| **Continuity** | 存续 | [philosophy](areas/intent/philosophy.md) §六 · 曾用：不灭（诗性标签，已退役） |
+| **Augmentation** | 增强 | [philosophy](areas/intent/philosophy.md) §六 · 曾用：全能（诗性标签，已退役） |
+| **Center** | 中心层（角色简称：中心） | [philosophy](areas/intent/philosophy.md) §五 · 自「我」而生，以我为主 · 曾用：我原生（已退役） |
+| **Tool Side** | 工具侧 | [philosophy](areas/intent/philosophy.md) §四 · 千手千眼 |
 
 ## 维护
 
-新增术语时在术语表登记一行，再把完整定义写进 `src/content/docs/00-naming/glossary.md`（对外的需同步 `zh-hans` 镜像）。
+新增术语时在术语表登记一行，再把完整定义写进 `src/content/docs/00-naming/glossary.md`（对外的需同步 `zh-hans` 镜像）。哲学层的新术语，完整定义写在 `areas/intent/`（`philosophy.md` / `charter.md` / `axes.md`），不强制进站点 glossary；对外发布时再派生。

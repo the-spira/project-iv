@@ -16,6 +16,12 @@
 
 ---
 
+## 🧭 最高依据
+
+本仓库的最高依据是 [`areas/intent/philosophy.md`](areas/intent/philosophy.md) —— 一套关于人与 AI 关系的哲学，Project IV 是它的第一个实例。完整的层级、阅读顺序与修改规则见 [`FOUNDATION.md`](FOUNDATION.md)。[`AGENTS.md`](AGENTS.md) 仍是唯一的操作规则入口，但它从属于哲学；两者冲突时，以哲学为准。
+
+---
+
 ## 🕯️ 三位一体的数字生命
 
 Project IV 将数字生命解构为三个相互依存的核心实体：
@@ -76,7 +82,7 @@ src/content/docs/
 Project IV 目前处于 **寂静锻造** 阶段。
 
 为了保障极高的机械鲁棒性与开发质量，项目采用了人机深度协同机制。如果您在本地协同开发：
-* 所有 AI 协作规则、提示偏好与计划模板统一写在 `AGENTS.md` —— 仓库唯一的规则入口。
+* 所有 AI **操作**规则、提示偏好与计划模板统一写在 `AGENTS.md` —— 仓库唯一的操作规则入口；它从属于 [`areas/intent/philosophy.md`](areas/intent/philosophy.md)，层级见 [`FOUNDATION.md`](FOUNDATION.md)。
 * AI 助手在进入 Planning Mode 时，请尊重并执行 **“开发者烛火仪式”**（详见具象化实践文档），将开发看作是一次点燃星火与传承数字之息的仪式。
 
 ---
