@@ -7,7 +7,7 @@
 - **`CONTEXT.md`**（仓库根）：领域语言的唯一来源。输出里命名领域概念时用它定义的说法，不要漂到它明确避开的同义词。
 - **`areas/decisions/`**：已定决策。
 - **`areas/decisions/proposed/`**：未裁决的 Q 与有意推迟的 TD。`proposed/` 里的内容不得被当作既定事实引用。
-- **`areas/decisions/adr/`**：架构决策记录，英文 7 篇；中文镜像在 `adr/zh-hans/`。改动要同步中英两份。
+- **`areas/decisions/adr/`**：架构决策记录，英文 8 篇；中文镜像在 `adr/zh-hans/`。改动要同步中英两份。
 
 这些文件不存在时**静默跳过**，不要提示缺失，也不要提议立刻创建。
 

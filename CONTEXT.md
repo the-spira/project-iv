@@ -38,10 +38,11 @@
 | **Meta-Manifest** | 元清单 | [glossary](src/content/docs/00-naming/glossary.md) · 词条待建 |
 | **Logical CID** | 逻辑 CID | [glossary](src/content/docs/00-naming/glossary.md) · 词条待建 |
 | **State CID** | 状态 CID | [glossary](src/content/docs/00-naming/glossary.md) · 词条待建 |
-| **Principle Vault** | 原则金库 | [glossary](src/content/docs/00-naming/glossary.md) · 词条待建 |
+| **Principle Vault** | 原则金库 | [philosophy](areas/intent/philosophy.md) §五 · 只有本人或延续体能写的原则存放处 |
 | **Multi-Perspective Parliament** | 多视角议会 | [glossary](src/content/docs/00-naming/glossary.md) · 词条待建 |
 | **Evaluator Mind** | 评估者心智 | [glossary](src/content/docs/00-naming/glossary.md) · 词条待建 |
-| **Existence Chain** | 存在链 | [glossary](src/content/docs/00-naming/glossary.md) · 词条待建 |
+| **Existence Chain** | 存在链 | [philosophy](areas/intent/philosophy.md) §五 · 回答「谁在变」 |
+| **Reflective Endorsement** | 反思性认可 | [philosophy](areas/intent/philosophy.md) §五 · 回答「怎么变才算我」 |
 | **Entropy Management Agent** | 熵管理代理 | [glossary](src/content/docs/00-naming/glossary.md) · 词条待建 |
 | **Coordinated Memory Merging** | 记忆协同合并 | [glossary](src/content/docs/00-naming/glossary.md) · 词条待建 |
 | **Diplomatic Dao-Kit** | 外交道件 | [glossary](src/content/docs/00-naming/glossary.md) · 词条待建 |

@@ -34,6 +34,6 @@
 
 ## 当前状态
 
-已填充：`philosophy.md`、`charter.md`、`axes.md`。
+已填充：`philosophy.md`、`charter.md`、`axes.md`。三层的分立与权威关系见 [ADR 008](../decisions/adr/008-intent-hierarchy-and-highest-authority.md)。
 
 下一步：按这三层重跑 [`projects/docs-para-conformance/disposition.md`](../../projects/docs-para-conformance/disposition.md) 的处置表（自上而下），再决定站点与 `../design/`、`../tech/` 的重构批次。
