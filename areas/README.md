@@ -40,6 +40,6 @@ PARA 第二格：
 
 ## 关于 ADR
 
-7 篇 ADR 已从站点内容迁入 `decisions/adr/`，站点 `ADR` 侧栏分组随之移除。它们是内部决策记录，不再作为网站页面发布；中文版保留在 `decisions/adr/zh-hans/`。网站结构与形式待重新规划。
+8 篇 ADR 已从站点内容迁入 `decisions/adr/`，站点 `ADR` 侧栏分组随之移除。它们是内部决策记录，不再作为网站页面发布；中文版保留在 `decisions/adr/zh-hans/`。网站结构与形式待重新规划。
 
-**当前状态**：待填充。
+**当前状态**：`intent/` 已填充；`design/`、`tech/` 待填充。

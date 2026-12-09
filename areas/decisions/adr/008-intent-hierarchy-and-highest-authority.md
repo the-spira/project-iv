@@ -38,7 +38,7 @@ This ADR is that ADR-008. It was planned before the charter refoundation started
 
 ### Option B · Keep the charter as the top document
 
-- **Description**: Skip the philosophy; let the twelve-clause charter be the highest authority.
+- **Description**: Skip the philosophy; let the thirteen-clause charter be the highest authority.
 - **Pros**: Fewer documents. One obvious top.
 - **Cons**: **The charter is an instance, not a general claim.** It says what *this* project concluded — recommended storage levels, whether to survive the user, how far augmentation goes. Those are choices a different person would make differently. Making an instance's choices the top authority means every personal preference has to be argued as a universal principle, which is exactly the confusion this refoundation exists to remove.
 
@@ -76,7 +76,7 @@ This ADR is that ADR-008. It was planned before the charter refoundation started
 ## References
 
 - [philosophy.md](../../intent/philosophy.md) — the layer-0 document this ADR installs
-- [charter.md](../../intent/charter.md) — layer 1; twelve clauses tagged `[结构]`, `[P.IV 承诺]` or `[P.IV 当前结论]`
+- [charter.md](../../intent/charter.md) — layer 1; thirteen clauses tagged `[结构]`, `[P.IV 承诺]` or `[P.IV 当前结论]`
 - [axes.md](../../intent/axes.md) — layer 2; the three roles and the value table
 - [FOUNDATION.md](../../../FOUNDATION.md) — the hierarchy, reading order and amendment rules
 - [2026-12-03-original-intent.md](../../../inbox/2026-12-03-original-intent.md) — the record card that scheduled this ADR

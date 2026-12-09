@@ -4,6 +4,7 @@
 
 ## 探索代码前先读这些
 
+- **`FOUNDATION.md`** 与 **`areas/intent/philosophy.md`**：权威层级与最高依据。与其它文档冲突时，以哲学为准。
 - **`CONTEXT.md`**（仓库根）：领域语言的唯一来源。输出里命名领域概念时用它定义的说法，不要漂到它明确避开的同义词。
 - **`areas/decisions/`**：已定决策。
 - **`areas/decisions/proposed/`**：未裁决的 Q 与有意推迟的 TD。`proposed/` 里的内容不得被当作既定事实引用。

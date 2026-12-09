@@ -2,7 +2,7 @@
 
 本仓库的最高依据不是 `AGENTS.md`，是 [`areas/intent/philosophy.md`](areas/intent/philosophy.md)。`AGENTS.md` 是操作规则入口；哲学是它之上的指导。
 
-本文件与 [`AGENTS.md`](AGENTS.md)、[`README.md`](README.md) 同级，是仓库根目录的第三个入口。它只声明层级，不复述内容。
+本文件与 [`AGENTS.md`](AGENTS.md)、[`CONTEXT.md`](CONTEXT.md) 同级，是仓库根目录的第三个内部入口。它只声明层级，不复述内容。
 
 ## 层级
 
